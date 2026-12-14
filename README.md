@@ -18,7 +18,7 @@ libraries, selected with Cargo features:
 |---|---|---|
 | `ring` (default) | [*ring*](https://crates.io/crates/ring) | |
 | `aws-lc-rs` | [aws-lc-rs](https://crates.io/crates/aws-lc-rs) | Uses the non-FIPS `aws-lc-sys` build of AWS-LC. |
-| `fips` | aws-lc-rs 1.17.4 | Uses the certified AWS-LC-FIPS 3.x module (`aws-lc-fips-sys` 0.13), pinned through a git dependency. Does not pull in `aws-lc-sys`. |
+| `fips` | [aws-lc-rs](https://crates.io/crates/aws-lc-rs) | Uses the certified AWS-LC-FIPS 4.x module (`aws-lc-fips-sys` 0.14). Does not pull in `aws-lc-sys`. |
 
 The public API, the supported signature schemes (Ed25519, ECDSA P-256 with
 SHA-256, and RSA-PSS behind `unstable_rsa`), and the supported hash algorithms
@@ -46,13 +46,9 @@ for example through Cargo feature unification, `fips` takes precedence over
 
 Building with `fips` requires CMake, Go, and a C compiler; see the
 [aws-lc-rs requirements](https://aws.github.io/aws-lc-rs/requirements/index.html).
-aws-lc-rs 1.18 and later bind AWS-LC-FIPS 4.x, which AWS-LC lists as submitted to
-NIST but not yet certified. `fips` therefore uses aws-lc-rs 1.17.4 from its git
-tag, which binds AWS-LC-FIPS 3.x (CMVP certificates #5314 and #5298). Because a
-git dependency is a separate package from the registry `aws-lc-rs`, this holds
-even when other crates in your lockfile require aws-lc-rs 1.18 or later. Check
-the module's security policy for the algorithms and operating environments it
-covers.
+`fips` requires aws-lc-rs 1.18 or later, which binds AWS-LC-FIPS 4.x (CMVP
+certificates #5596 and #5595). Check the module's security policy for the
+algorithms and operating environments it covers.
 
 ## Contributing
 
